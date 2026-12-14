@@ -1,0 +1,94 @@
+<h2>Three directions for the whole app</h2>
+<p class="subtitle">Same page in each: "Base patrimoniale" (the property portfolio). Which one feels closest to the app you want? Click one, or tell me what to steal from each.</p>
+
+<div class="options" style="display:flex;flex-direction:column;gap:20px">
+
+<!-- A -->
+<div class="option" data-choice="a" onclick="toggleSelect(this)" style="display:block">
+  <div class="letter">A</div>
+  <div class="content" style="width:100%">
+    <h3>A · Atelier — editorial, calm, warm</h3>
+    <p>Light sidebar on warm paper, big serif headlines, properties shown as photo cards instead of a table. Feels like a high-end private-bank report. Table is one toggle away.</p>
+    <div style="display:flex;height:300px;border:1px solid #e3ddd2;border-radius:10px;overflow:hidden;background:#f6f2ea;font-family:system-ui;color:#1d2a35;margin-top:10px">
+      <div style="width:170px;padding:16px 12px;border-right:1px solid #e3ddd2;font-size:12px">
+        <div style="font-family:Georgia,serif;font-size:18px;margin-bottom:18px">BOA <i>Patrimo</i></div>
+        <div style="color:#8a8070;font-size:10px;letter-spacing:.1em;margin:10px 0 6px">PATRIMOINE</div>
+        <div style="padding:7px 10px;border-radius:6px;background:#fff;box-shadow:0 1px 2px #0001;font-weight:600">Base patrimoniale</div>
+        <div style="padding:7px 10px;color:#5b6670">Acquisitions</div>
+        <div style="padding:7px 10px;color:#5b6670">Litiges</div>
+        <div style="color:#8a8070;font-size:10px;letter-spacing:.1em;margin:14px 0 6px">LOCATIF</div>
+        <div style="padding:7px 10px;color:#5b6670">Baux donnés</div>
+        <div style="padding:7px 10px;color:#5b6670">Loyers</div>
+      </div>
+      <div style="flex:1;padding:18px 22px;overflow:hidden">
+        <div style="font-family:Georgia,serif;font-size:26px;line-height:1.1">482 biens,<br><i style="color:#a5642b">214 M MAD</i> de valeur</div>
+        <div style="display:flex;gap:6px;margin:12px 0;font-size:11px"><span style="background:#1d2a35;color:#fff;padding:4px 10px;border-radius:99px">Tous</span><span style="border:1px solid #d6cfc1;padding:4px 10px;border-radius:99px">Agences</span><span style="border:1px solid #d6cfc1;padding:4px 10px;border-radius:99px">Logements</span><span style="border:1px solid #d6cfc1;padding:4px 10px;border-radius:99px">Terrains</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0001"><div style="height:70px;background:#c9b79c"></div><div style="padding:8px;font-size:11px"><b>Agence Maârif</b><br><span style="color:#7b8590">Casablanca · 1 240 m²</span></div></div>
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0001"><div style="height:70px;background:#9fb4a6"></div><div style="padding:8px;font-size:11px"><b>Siège Anfa</b><br><span style="color:#7b8590">Casablanca · 8 900 m²</span></div></div>
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0001"><div style="height:70px;background:#b8a3a0"></div><div style="padding:8px;font-size:11px"><b>Villa Souissi</b><br><span style="color:#7b8590">Rabat · 640 m²</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="option" data-choice="b" onclick="toggleSelect(this)" style="display:block">
+  <div class="letter">B</div>
+  <div class="content" style="width:100%">
+    <h3>B · Cockpit — dense, dark rail, built for power users</h3>
+    <p>Slim dark icon rail, command palette (Ctrl+K) to jump anywhere, live KPI strip, tables with inline status, side panels instead of modals. Feels like a trading terminal for property.</p>
+    <div style="display:flex;height:300px;border:1px solid #243447;border-radius:10px;overflow:hidden;background:#0e1620;font-family:system-ui;color:#d7e1ec;margin-top:10px">
+      <div style="width:52px;background:#0a1018;border-right:1px solid #1b2836;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:14px">
+        <div style="width:26px;height:26px;border-radius:7px;background:#06adb9"></div>
+        <div style="width:26px;height:26px;border-radius:7px;background:#1b2836"></div><div style="width:18px;height:18px;border-radius:5px;background:#16212d"></div><div style="width:18px;height:18px;border-radius:5px;background:#16212d"></div><div style="width:18px;height:18px;border-radius:5px;background:#16212d"></div>
+      </div>
+      <div style="flex:1;padding:14px 18px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><b style="font-size:15px">Base patrimoniale</b><span style="background:#16212d;border:1px solid #243447;padding:5px 12px;border-radius:7px;color:#7d90a5;width:200px">Rechercher…  <span style="float:right">Ctrl K</span></span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0">
+          <div style="background:#142030;border-radius:8px;padding:8px 10px"><div style="font-size:10px;color:#7d90a5">BIENS</div><div style="font:600 18px ui-monospace,monospace">482</div></div>
+          <div style="background:#142030;border-radius:8px;padding:8px 10px"><div style="font-size:10px;color:#7d90a5">VALEUR</div><div style="font:600 18px ui-monospace,monospace">214 M</div></div>
+          <div style="background:#142030;border-radius:8px;padding:8px 10px"><div style="font-size:10px;color:#7d90a5">LITIGES</div><div style="font:600 18px ui-monospace,monospace;color:#f5a623">7</div></div>
+          <div style="background:#142030;border-radius:8px;padding:8px 10px"><div style="font-size:10px;color:#7d90a5">BAUX &lt; 90J</div><div style="font:600 18px ui-monospace,monospace;color:#ef6b6b">12</div></div>
+        </div>
+        <div style="font-size:11px;border:1px solid #1b2836;border-radius:8px">
+          <div style="display:flex;padding:7px 10px;color:#7d90a5;border-bottom:1px solid #1b2836"><span style="flex:2">BIEN</span><span style="flex:1">VILLE</span><span style="flex:1">STATUT</span><span style="flex:1;text-align:right">VALEUR</span></div>
+          <div style="display:flex;padding:7px 10px;border-bottom:1px solid #16212d"><span style="flex:2">Agence Maârif</span><span style="flex:1">Casablanca</span><span style="flex:1;color:#4cc38a">● Occupé</span><span style="flex:1;text-align:right;font-family:ui-monospace,monospace">4,2 M</span></div>
+          <div style="display:flex;padding:7px 10px;border-bottom:1px solid #16212d;background:#142030"><span style="flex:2">Siège Anfa</span><span style="flex:1">Casablanca</span><span style="flex:1;color:#4cc38a">● Occupé</span><span style="flex:1;text-align:right;font-family:ui-monospace,monospace">61,0 M</span></div>
+          <div style="display:flex;padding:7px 10px"><span style="flex:2">Terrain Tamesna</span><span style="flex:1">Rabat</span><span style="flex:1;color:#f5a623">● Litige</span><span style="flex:1;text-align:right;font-family:ui-monospace,monospace">9,8 M</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="option" data-choice="c" onclick="toggleSelect(this)" style="display:block">
+  <div class="letter">C</div>
+  <div class="content" style="width:100%">
+    <h3>C · Cartographe — map-first, spatial, visual</h3>
+    <p>A real map of Morocco is the home of the portfolio. Properties are pins, the list slides over the map, a property opens as a rich "dossier" page with timeline (acquisition → réquisition → bail → cession). Navy brand colour stays, used boldly.</p>
+    <div style="display:flex;height:300px;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#e8f1f8;font-family:system-ui;color:#0f2a43;margin-top:10px;position:relative">
+      <div style="width:170px;background:#043d6d;color:#cfe3f5;padding:16px 12px;font-size:12px">
+        <div style="font-weight:700;color:#fff;font-size:15px;margin-bottom:18px">BOA Patrimo</div>
+        <div style="padding:7px 10px;border-radius:8px;background:#06adb9;color:#fff;font-weight:600">Carte du patrimoine</div>
+        <div style="padding:7px 10px">Liste</div><div style="padding:7px 10px">Acquisitions</div><div style="padding:7px 10px">Litiges</div><div style="padding:7px 10px">Baux</div>
+      </div>
+      <div style="flex:1;position:relative;background:#dcebf5">
+        <div style="position:absolute;left:30%;top:30%;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#043d6d"></div>
+        <div style="position:absolute;left:36%;top:45%;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#06adb9"></div>
+        <div style="position:absolute;left:48%;top:62%;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#f5a623"></div>
+        <div style="position:absolute;left:58%;top:25%;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#043d6d"></div>
+        <div style="position:absolute;right:12px;top:12px;bottom:12px;width:200px;background:#fff;border-radius:12px;box-shadow:0 6px 20px #0002;padding:12px;font-size:11px">
+          <b style="font-size:13px">Siège Anfa</b><div style="color:#5a6e84">Casablanca · Acquis 2014</div>
+          <div style="height:56px;background:#b2d9fe;border-radius:8px;margin:8px 0"></div>
+          <div style="display:flex;gap:4px;align-items:center;margin-top:8px"><span style="width:8px;height:8px;border-radius:50%;background:#043d6d"></span><span style="flex:1;height:2px;background:#043d6d"></span><span style="width:8px;height:8px;border-radius:50%;background:#043d6d"></span><span style="flex:1;height:2px;background:#b2d9fe"></span><span style="width:8px;height:8px;border-radius:50%;background:#b2d9fe"></span></div>
+          <div style="display:flex;justify-content:space-between;color:#5a6e84;margin-top:3px"><span>Acq.</span><span>Bail</span><span>Cession</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

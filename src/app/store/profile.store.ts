@@ -1,60 +1,33 @@
 import { computed, effect, inject, Injectable } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
-import { Utilisateur } from '../Models/Utilisateur/Utilisateurs';
-import {
-  catchError,
-  debounceTime,
-  distinctUntilChanged,
-  EMPTY,
-  finalize,
-  pipe,
-  switchMap,
-  tap,
-} from 'rxjs';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { UtilisateursService } from '../services/UtilisateursService';
-import { BackEndResponse, PageableResponse } from '../interfaces/PageableResponse';
-import { Profile } from '../Models/Utilisateur/Profile';
+import { catchError, EMPTY, pipe, switchMap, tap } from 'rxjs';
+import { Profil } from '../Models/Environnement/Profil';
+import { ProfileService } from '../services/Profiles/profile-service';
 import { BaseFilter, BaseStore, GenericState } from './type.generic';
 
-type Filter = BaseFilter & {
-  profileName: string;
-};
-const initialState: GenericState<Profile, Filter> = {
-  data: [
-    {
-      id: '1',
-      label: 'Admnistrateur',
-      checked: false,
-    },
-    {
-      id: '2',
-      label: 'Moderateur',
-      checked: false,
-    },
-  ],
-  totalPages: 2,
-  totalElements: 2,
+type Filter = BaseFilter;
+
+const initialState: GenericState<Profil & { etat?: string }, Filter> = {
+  data: [],
+  totalPages: 0,
+  totalElements: 0,
   message: '',
   isLoading: false,
-  filter: {
-    page: 0,
-    size: 10,
-    search: '',
-    label: '',
-    profileName: '',
-  },
+  filter: { page: 0, size: 10, search: '', label: '' },
   numberOfElements: 0,
   selectedData: null,
   selectedRows: [],
   columns: [
-    {
-      label: 'Profile',
-      value: 'label',
-      active: true,
-    },
+    { label: 'Profil', value: 'libelle', bold: true, active: true },
+    { label: 'Code', value: 'code', active: true },
+    { label: 'Description', value: 'description', active: true },
+    { label: 'Permissions', value: 'permissionsCount', active: true },
+    { label: 'État', value: 'etat', active: true },
   ],
 };
+
+type Row = Profil & { etat?: string };
 
 @Injectable({ providedIn: 'root' })
 export class ProfileStore
@@ -72,93 +45,61 @@ export class ProfileStore
       message: computed(() => store.message()),
       numberOfElements: computed(() => store.numberOfElements()),
     })),
-    withMethods((store, utilisateirService = inject(UtilisateursService)) => ({
-      setUsers: (response: Utilisateur[]) => {
-        patchState(store, { data: response });
-      },
+    withMethods((store, profileService = inject(ProfileService)) => ({
+      setSelectedData: (data: Row | null) => patchState(store, { selectedData: data }),
 
-      setSelectedData: (data: Profile | null) => {
-        patchState(store, { selectedData: data });
-      },
+      updateFilter: (filter: Partial<Filter>) =>
+        patchState(store, { filter: { ...store.filter(), ...filter } }),
 
-      updateFilter: (filter: Partial<GenericState<Profile, Filter>['filter']>) => {
+      updateSearch: (search: string) =>
+        patchState(store, { filter: { ...store.filter(), search, page: 0 } }),
+
+      updateSelectedRow: (data: Row) => {
+        const selected = store.selectedRows();
+        const exists = selected.some((row: Row) => row.id === data.id);
         patchState(store, {
-          filter: {
-            ...(store.filter?.() ?? { page: 0, size: 10, search: '', label: '', profileName: '' }),
-            ...filter,
-          },
+          selectedRows: exists ? selected.filter((row) => row.id !== data.id) : [...selected, data],
         });
       },
 
-      updateSearch: (search: string) => {
-        patchState(store, {
-          filter: {
-            ...(store.filter?.() ?? { page: 0, size: 10, search: '', label: '', profileName: '' }),
-            search: search,
-          },
-        });
-      },
-      updateSelectedRow: (data: Profile) => {
-        let selectedRows = store.selectedRows();
-        const exists = selectedRows.some((row: Profile) => row.id === data.id);
-        if (exists) {
-          data.checked = false;
-        } else {
-          data.checked = true;
-        }
-        const updatedRows = exists
-          ? selectedRows.filter((row) => row.id !== data.id)
-          : [...selectedRows, data];
-        patchState(store, { selectedRows: updatedRows });
-      },
-
-      setAllRowsSelected: (selected: boolean) => {
-        if (selected) {
-          let data = store.data().map((item) => ({ ...item, checked: true }));
-
-          patchState(store, { selectedRows: [...data], data: [...data] });
-        } else {
-          let data = store.data().map((item) => ({ ...item, checked: false }));
-          patchState(store, { selectedRows: [], data: [...data] });
-        }
-      },
+      setAllRowsSelected: (selected: boolean) =>
+        patchState(store, { selectedRows: selected ? [...store.data()] : [] }),
 
       loadData: rxMethod<void>(
         pipe(
           tap(() => patchState(store, { isLoading: true })),
-          switchMap(() => {
-            const filter = store.filter();
-            return utilisateirService.fetchAllUtilisateurs(filter).pipe(
-              tap((response: BackEndResponse<Profile>) => {
+          switchMap(() =>
+            profileService.list(store.filter()).pipe(
+              tap((response) =>
                 patchState(store, {
-                  data: [],
+                  data: response.data.content.map((p) => ({ ...p, etat: p.actif ? 'Actif' : 'Désactivé' })),
                   totalElements: response.data.totalElements,
                   totalPages: response.data.totalPages,
-                  message: response.message,
+                  message: response.message ?? '',
                   numberOfElements: response.data.numberOfElements,
                   isLoading: false,
-                });
-              }),
+                })
+              ),
               catchError((error) => {
                 console.error('Error loading profils', error);
                 patchState(store, { isLoading: false });
                 return EMPTY;
               })
-            );
-          })
+            )
+          )
         )
       ),
     }))
   )
-  implements BaseStore<Profile, Filter>
+  implements BaseStore<Row, Filter>
 {
   constructor() {
     super();
-
+    // Recharge a chaque changement de filtre (page, taille, recherche).
     effect(
       () => {
-        const filter = this.filter();
-        //   this.loadUsers();
+        this.filter();
+        this.loadData();
       },
       { allowSignalWrites: true }
     );

@@ -51,100 +51,22 @@ const initialState: GenericState<Utilisateur, Filter> = {
   selectedData: null,
   selectedRows: [],
   columns: [
-    // {
-    //   label: 'Something Else',
-    //   value: [
-    //     {
-    //       value: 'status',
-    //     },
-    //     {
-    //       value: 'createdBy',
-    //     },
-    //   ],
-    // },
     {
       label: 'Utilisateur',
       active: true,
       value: [
-        {
-          value: 'username',
-          bold: true,
-          type: 'string',
-        },
-        {
-          value: 'email',
-          type: 'string',
-        },
+        { value: 'username', bold: true, type: 'string' },
+        { value: 'email', type: 'string' },
       ],
     },
-    {
-      label: "Nom d'utilisateur",
-      value: [
-        {
-          value: 'userProfile',
-          item: 'name',
-          type: 'string',
-        },
-        {
-          value: 'email',
-          type: 'string',
-        },
-      ],
-      item: 'name',
-      active: true,
-    },
-    {
-      label: 'Prenom',
-      value: 'firstName',
-      type: 'string',
-      active: true,
-      // item: 'label',
-    },
-    {
-      label: 'Nom',
-      value: 'lastName',
-      type: 'string',
-      active: true,
-      // item: 'label',
-    },
-    {
-      label: 'Permissions',
-      value: 'permissionsCount',
-      type: 'string',
-      active: false,
-    },
-    {
-      label: 'Status',
-      value: 'status',
-      type: 'status',
-      active: true,
-    },
-
-    {
-      label: 'Date de Creation',
-      value: 'dateCreation',
-      type: 'DATE',
-      active: true,
-    },
-    {
-      label: 'Dernière modification',
-      value: 'dateUpdate',
-      type: 'DATE',
-      active: true,
-    },
-    {
-      label: 'latest login',
-      value: 'lastLogin',
-      type: 'DATE',
-      active: true,
-    },
-
-    {
-      label: 'Créé par',
-      value: 'createdBy',
-      type: 'string',
-      active: false,
-    },
+    { label: 'Prénom', value: 'firstName', type: 'string', active: true },
+    { label: 'Nom', value: 'lastName', type: 'string', active: true },
+    { label: 'Profil', value: 'profile', item: 'label', type: 'string', active: true },
+    { label: 'Permissions', value: 'permissionsCount', type: 'string', active: true },
+    { label: 'Statut', value: 'status', type: 'status', active: true },
+    { label: 'Date de création', value: 'createdAt', type: 'DATE', active: true },
+    { label: 'Dernière modification', value: 'dateDeModification', type: 'DATE', active: true },
+    { label: 'Créé par', value: 'createdBy', type: 'string', active: false },
   ],
 };
 

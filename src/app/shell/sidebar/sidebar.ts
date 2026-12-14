@@ -1,3 +1,5 @@
+import { KeycloakService } from '../../auth/keycloak.service';
+import { PermissionsStore } from '../../auth/permissions.store';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -44,7 +46,27 @@ export class Sidebar {
 
   protected readonly appName = APP_NAME;
   protected readonly tagline = APP_TAGLINE;
-  protected readonly groups = NAV_GROUPS;
+  private readonly permissions = inject(PermissionsStore);
+  private readonly keycloak = inject(KeycloakService);
+
+  /** Utilisateur connecte (Keycloak) ; vide quand l'authentification est desactivee en dev local. */
+  protected readonly username = this.keycloak.username ?? '';
+  protected readonly initials = (this.username.split(/[.\-_ ]+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('') || '?').toUpperCase();
+  protected readonly canLogout = !!this.keycloak.username;
+
+  protected logout() {
+    void this.keycloak.logout();
+  }
+
+  /** Menu sans les liens (et groupes devenus vides) que les permissions de l'utilisateur ne permettent pas. */
+  protected readonly groups = computed(() =>
+    NAV_GROUPS.map((g) => ({
+      ...g,
+      links: g.links
+        .filter((l) => this.permissions.can(l.permission))
+        .map((l) => (l.links ? { ...l, links: l.links.filter((c) => this.permissions.can(c.permission)) } : l)),
+    })).filter((g) => g.links.length > 0)
+  );
   protected readonly footer = NAV_FOOTER;
 
   private readonly url = toSignal(

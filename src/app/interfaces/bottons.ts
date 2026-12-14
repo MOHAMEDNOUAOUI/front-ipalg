@@ -5,15 +5,6 @@ import { TableButtonsInterface } from './Table-helper';
 export const AppButtons: { [key: string]: TableButtonsInterface[] } = {
   profilePage: [
     {
-      title: 'Exporter profils',
-      label: 'Export',
-      icon: 'pi pi-download',
-      severity: Severity.default,
-      action: ActionFunctionType.EXPORT,
-      outline: false,
-      rounded: false,
-    },
-    {
       title: 'Ajouter un profil',
       label: 'Ajouter un profil',
       icon: 'pi pi-plus',
@@ -21,6 +12,17 @@ export const AppButtons: { [key: string]: TableButtonsInterface[] } = {
       action: ActionFunctionType.ADD,
       outline: false,
       rounded: false,
+    },
+  ],
+  BIENS: [
+    {
+      title: 'Ajouter un bien',
+      label: 'Ajouter un bien',
+      icon: 'pi pi-plus',
+      severity: Severity.Dark,
+      action: ActionFunctionType.ADD,
+      outline: false,
+      rounded: true,
     },
   ],
   UTILISATEURS: [

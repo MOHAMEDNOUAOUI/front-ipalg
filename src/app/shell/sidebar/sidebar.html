@@ -27,7 +27,7 @@
 
   <nav class="groups">
     @if (collapsed()) {
-    @for (g of groups; track g.id) {
+    @for (g of groups(); track g.id) {
     <a class="rail-link" [routerLink]="firstRoute(g)" [class.active]="activeGroupId() === g.id"
       [attr.title]="g.header" [attr.aria-label]="g.header"
       [attr.aria-current]="activeGroupId() === g.id ? 'page' : null" (click)="navigated.emit()">
@@ -35,7 +35,7 @@
     </a>
     }
     } @else {
-    @for (g of groups; track g.id) {
+    @for (g of groups(); track g.id) {
     <section class="group">
       <button type="button" class="group-head" [attr.aria-expanded]="isOpen(g.id)"
         [attr.aria-controls]="'nav-' + g.id" (click)="toggle(g.id)">
@@ -78,12 +78,18 @@
   </div>
 
   <div class="me">
-    <span class="avatar" aria-hidden="true">MN</span>
+    <span class="avatar" aria-hidden="true">{{ initials }}</span>
     @if (!collapsed()) {
     <span class="who">
-      <strong>Mohamed Nouaoui</strong>
-      <small>Administrateur</small>
+      <strong>{{ username || 'Utilisateur' }}</strong>
+      <small>Connecté</small>
     </span>
+    }
+    @if (canLogout) {
+    <button type="button" class="logout" (click)="logout()" title="Se déconnecter"
+      aria-label="Se déconnecter">
+      <ng-icon name="tablerLogout" aria-hidden="true" />
+    </button>
     }
   </div>
 </aside>

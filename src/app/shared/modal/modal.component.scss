@@ -1,0 +1,59 @@
+.black-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-container {
+  max-height: 90vh;
+  overflow: auto;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-topper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .pi:not(.pi-times) {
+    padding: 0.7rem;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.02) 0 1px 3px 0, rgba(27, 31, 35, 0.15) 0 0 0 1px;
+  }
+
+  .close {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0.4rem;
+  }
+}
+
+.modal-header {
+  h3 { font-size: 1.1rem; }
+  p { font-size: 0.9rem; opacity: 0.75; }
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Le contenu projete dans le pied garde la disposition du pied. */
+:host ::ng-deep .footer-slot { display: contents; }

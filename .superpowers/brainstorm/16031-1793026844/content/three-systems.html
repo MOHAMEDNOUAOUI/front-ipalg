@@ -1,0 +1,98 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Albert+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+.s{display:grid;grid-template-columns:208px 1fr;border-radius:14px;overflow:hidden;color:var(--ink);background:var(--bg);font-family:var(--font);font-size:13.5px;line-height:1.4;min-height:640px;font-variant-numeric:tabular-nums}
+.s *{box-sizing:border-box}
+.s .side{padding:18px 12px;display:flex;flex-direction:column;gap:2px;background:var(--side)}
+.s .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:2px 8px 14px}
+.s .scope{border:1px solid var(--line);border-radius:var(--r2);padding:8px 10px;margin:0 0 14px;background:var(--card0);font-size:12.5px;display:flex;justify-content:space-between}
+.s .scope small{display:block;color:var(--ink2);font-size:11.5px}
+.s .grp{color:var(--ink2);font-size:12px;margin:14px 10px 4px}
+.s .it{display:flex;gap:9px;align-items:center;padding:7px 10px;border-radius:var(--r2);color:var(--ink2)}
+.s .it svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.s .it.on{background:var(--active);color:var(--ink);font-weight:600}
+.s .it b{margin-left:auto;font-weight:600;font-size:12px;color:var(--ink)}
+.s .me{margin-top:auto;display:flex;gap:9px;align-items:center;padding:10px 8px;font-size:12.5px}
+.s .av{width:28px;height:28px;border-radius:50%;background:var(--hue2);color:var(--hue);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.s .main{padding:26px 30px 28px;min-width:0}
+.s .titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.s h1{font-size:24px;font-weight:var(--h1w);letter-spacing:-.02em;margin:0}
+.s .sub{color:var(--ink2);font-size:14px;margin-top:4px;max-width:560px}
+.s .sub b{color:var(--ink);font-weight:600}
+.s .btn{background:var(--btn);color:var(--btnink);border-radius:var(--rb);padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap;flex:none}
+.s .kpis{display:flex;gap:0;margin:22px 0 18px}
+.s .k{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
+.s .k:last-child{border:0;margin:0;padding:0}
+.s .k span{display:block;color:var(--ink2);font-size:12.5px}
+.s .k strong{display:block;font-size:22px;font-weight:var(--kw);letter-spacing:-.02em;margin-top:2px}
+.s .k strong i{font-style:normal;font-size:12.5px;color:var(--ink2);font-weight:500;margin-left:3px}
+.s .k.lead strong{font-size:var(--lead)}
+.s .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.s .card{background:var(--card);border:var(--cb);border-radius:var(--r);padding:16px 18px}
+.s .card h2{font-size:14px;font-weight:600;margin:0 0 2px}
+.s .card p{margin:0 0 10px;color:var(--ink2);font-size:12.5px}
+.s .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.s .row:first-of-type{border-top:0}
+.s .row em{font-style:normal;color:var(--ink2);font-size:12px;display:block}
+.s .row .n{text-align:right;font-weight:600;white-space:nowrap}
+.s .row .n em{font-weight:400}
+.s .pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:600}
+.s .p-w{background:#fff3dc;color:#8a5300}.s .p-d{background:#fdeaea;color:#a82a2a}.s .p-g{background:var(--active);color:var(--ink2)}
+.s .table{margin-top:14px}
+.s .th,.s .tr{display:grid;grid-template-columns:2.2fr 1.1fr 1fr 1fr .8fr;gap:10px;padding:9px 0;align-items:center}
+.s .th{color:var(--ink2);font-size:12px;border-bottom:1px solid var(--line2)}
+.s .tr{border-bottom:1px solid var(--line)}
+.s .tr:last-child{border:0}
+.s .r{text-align:right}
+.s .link{font-weight:600;color:var(--ink)}
+/* A */
+.a{--font:'Figtree',system-ui,sans-serif;--bg:#f7f4ed;--side:#f7f4ed;--card:#f7f4ed;--card0:#fbf9f4;--line:#eceae4;--line2:#d9d6cd;--ink:#1c1c1c;--ink2:#5f5f5d;--hue:#043d6d;--hue2:#dfe9f2;--active:#ece9e1;--btn:#043d6d;--btnink:#fff;--rb:99px;--r:16px;--r2:10px;--cb:1px solid #eceae4;--h1w:600;--kw:600;--lead:44px}
+/* B */
+.b{--font:'Albert Sans',system-ui,sans-serif;--bg:#eaf1f7;--side:#eaf1f7;--card:#f1f6fb;--card0:#fff;--line:#e1e9f1;--line2:#c9d6e3;--ink:#0f2a43;--ink2:#4d6379;--hue:#043d6d;--hue2:#d4e6f6;--active:#fff;--btn:#043d6d;--btnink:#fff;--rb:99px;--r:14px;--r2:9px;--cb:0;--h1w:600;--kw:500;--lead:40px}
+.b .main{background:#fff;margin:8px 8px 8px 0;border-radius:16px;border:1px solid #dbe5ee}
+/* C */
+.c{--font:'Hanken Grotesk',system-ui,sans-serif;--bg:#fff;--side:#fff;--card:#f4f4f4;--card0:#f4f4f4;--line:#e8e8ec;--line2:#191c1f;--ink:#191c1f;--ink2:#5b6066;--hue:#043d6d;--hue2:#e4eef7;--active:#f1f1f3;--btn:#191c1f;--btnink:#fff;--rb:99px;--r:22px;--r2:12px;--cb:0;--h1w:800;--kw:700;--lead:56px}
+.c .feat{background:#043d6d;color:#fff;border-radius:22px;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-end;margin:20px 0 14px}
+.c .feat span{opacity:.75;font-size:13px}
+.c .feat strong{display:block;font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:800;margin-top:6px}
+.c .feat strong i{font-style:normal;font-size:20px;opacity:.7;margin-left:6px;font-weight:600}
+.c .feat .fr{text-align:right;font-size:13px}
+.c .feat .fr b{font-size:22px;display:block;letter-spacing:-.02em}
+.chart{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--ink2)}
+.label3{margin:6px 0 10px;font-size:13px;color:#5f6b78}
+</style>
+
+<h2>Three systems from the collection, on the brand's navy</h2>
+<p class="subtitle">Same screen, same real-looking data (the "Vue d'ensemble" of BOA Patrimo), only the system changes. No gradients, no shadows, no dark sidebar, colour only on data. Click the one you want to build on.</p>
+
+<div class="options" style="display:flex;flex-direction:column;gap:22px" id="out"></div>
+
+<script>
+const ICONS={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',bld:'<path d="M5 21V4h9v17"/><path d="M14 9h5v12"/><path d="M8 8h3M8 12h3M8 16h3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',gav:'<path d="M14 4l6 6M4 20l8-8M9 9l6 6M12 6l6 6"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${ICONS[n]}</svg>`;
+const mark=`<svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="7" fill="#043d6d"/><path d="M5.5 14L13 7l7.5 7" fill="none" stroke="#06adb9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 13.5V20h9v-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const M=['N','D','J','F','M','A','M','J','J','A','S','O'], V=[3,5,4,2,1,0,2,1,3,0,1,2];
+function chart(hot,cool){const w=520,h=170,base=140,top=34,bw=28,step=(w-30)/12;let g='';
+ [0,2,4,6].forEach(v=>{const y=base-(base-top)*v/6;g+=`<line x1="22" x2="${w}" y1="${y}" y2="${y}" stroke="#000" stroke-opacity="${v?0.07:0.28}"/><text x="14" y="${y+4}" text-anchor="end" font-size="11" fill="#6b7480">${v}</text>`});
+ V.forEach((v,i)=>{const x=30+i*step,bh=(base-top)*v/6,c=i<3?hot:cool;g+=`<rect x="${x}" y="${base-bh}" width="${bw}" height="${bh}" fill="${c}"/>`+(v?`<text x="${x+bw/2}" y="${base-bh-5}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#222">${v}</text>`:`<text x="${x+bw/2}" y="${base-5}" text-anchor="middle" font-size="11" fill="#888">–</text>`)+`<text x="${x+bw/2}" y="${base+16}" text-anchor="middle" font-size="11.5" fill="#6b7480">${M[i]}</text>`});
+ g+=`<line x1="30" x2="${30+3*step-4}" y1="14" y2="14" stroke="${hot}" stroke-width="1.5"/><text x="30" y="10" font-size="11.5" font-weight="600" fill="#222">12 baux avant le 31 janvier</text>`;
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}">${g}</svg>`}
+const rows=[['Agence Maârif','Casablanca','28 nov. 2026','38 400','d','Sans réponse'],['Agence Atlas','Fès','14 déc. 2026','22 000','w','En négociation'],['Villa Souissi (logement)','Rabat','9 janv. 2027','46 500','g','Renouvelé'],['Plateau Guéliz','Marrakech','23 janv. 2027','31 200','w','En négociation']];
+function table(hot){return `<div class="table"><div class="th"><span>Bail à renouveler</span><span>Ville</span><span>Échéance</span><span class="r">Loyer/mois</span><span class="r">État</span></div>`+rows.map(r=>`<div class="tr"><span class="link">${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span class="r">${r[3]} MAD</span><span class="r"><span class="pill p-${r[4]}">${r[5]}</span></span></div>`).join('')+`</div>`}
+function side(){return `<div class="side"><div class="brand">${mark}BOA Patrimo</div><div class="scope"><div>Direction du patrimoine<small>Casablanca</small></div><span>⌄</span></div>
+<div class="it on">${ic('home')}Vue d'ensemble</div><div class="it">${ic('bell')}Alertes<b>5</b></div>
+<div class="grp">Patrimoine</div><div class="it">${ic('bld')}Base patrimoniale</div><div class="it">${ic('doc')}Acquisitions</div><div class="it">${ic('gav')}Litiges<b>7</b></div>
+<div class="grp">Gestion locative</div><div class="it">${ic('key')}Baux donnés</div><div class="it">${ic('doc')}Loyers</div>
+<div class="me"><span class="av">MN</span><span>Mohamed N.<small style="display:block;color:var(--ink2)">Gestionnaire</small></span></div></div>`}
+const kp=(lead)=>`<div class="kpis"><div class="k ${lead?'lead':''}"><span>Valeur du patrimoine</span><strong>214,6<i>M MAD</i></strong></div><div class="k"><span>Biens</span><strong>482</strong></div><div class="k"><span>Taux d'occupation</span><strong>86,2<i>%</i></strong></div><div class="k"><span>Loyers du mois</span><strong>3,41<i>M MAD</i></strong></div><div class="k"><span>Litiges ouverts</span><strong>7</strong></div></div>`;
+const head=`<div class="titlerow"><div><h1>Vue d'ensemble</h1><div class="sub"><b>12 baux</b> arrivent à échéance avant le 31 janvier, dont 3 sans réponse du locataire.</div></div><div class="btn">Lancer un renouvellement</div></div>`;
+const status=`<div class="card"><h2>Litiges à suivre</h2><p>7 ouverts, 2 audiences en novembre</p><div class="row"><div>Terrain Tamesna<em>Tribunal de Rabat</em></div><div class="n">14 nov.<em>Audience</em></div></div><div class="row"><div>Immeuble Hay Riad<em>Tribunal de Rabat</em></div><div class="n">27 nov.<em>Audience</em></div></div><div class="row"><div>Local Derb Ghallef<em>À l'amiable</em></div><div class="n">–<em>Mise en demeure</em></div></div></div>`;
+const A=`<div class="s a">${side()}<div class="main">${head}${kp(true)}<div class="grid"><div class="card"><h2>Échéancier des baux</h2><p>Nombre de baux qui se terminent, par mois, sur 12 mois</p>${chart('#043d6d','#c8d6e3')}</div>${status}</div>${table()}</div></div>`;
+const B=`<div class="s b">${side()}<div class="main">${head}${kp(true)}<div class="grid"><div class="card"><h2>Échéancier des baux</h2><p>Nombre de baux qui se terminent, par mois, sur 12 mois</p>${chart('#043d6d','#b7cfe3')}</div>${status}</div>${table()}</div></div>`;
+const C=`<div class="s c">${side()}<div class="main">${head}<div class="feat"><div><span>Valeur du patrimoine</span><strong>214,6<i>M MAD</i></strong></div><div class="fr"><b>482 biens</b>86,2 % occupés · 3,41 M MAD de loyers ce mois<br>7 litiges ouverts</div></div><div class="grid"><div class="card"><h2>Échéancier des baux</h2><p>Nombre de baux qui se terminent, par mois, sur 12 mois</p>${chart('#043d6d','#c4cdd6')}</div>${status}</div>${table()}</div></div>`;
+const opt=(k,t,d,html)=>`<div class="option" data-choice="${k}" onclick="toggleSelect(this)" style="display:block"><div class="letter">${k.toUpperCase()}</div><div class="content" style="width:100%"><h3>${t}</h3><p>${d}</p><div style="margin-top:10px">${html}</div></div></div>`;
+document.getElementById('out').innerHTML=
+ opt('a','A · Papier (Lovable)','Warm cream ground, charcoal text, 16px cards drawn by a fine line, pill buttons, one navy on the data. Sidebar melts into the page. Human, quiet, the closest to a notebook.',A)+
+ opt('b','B · Banque calme (Mercury)','Cool blue-grey frame with the page as a white sheet set inside it, tinted cards with no lines, rounded pills. Reads like a private bank: calm, precise, trustworthy.',B)+
+ opt('c','C · Chiffres (Revolut)','White ground, one flat navy hero block with the 214,6 M at 64px, soft grey 22px cards, black pill button, heavy numerals. The most confident and graphic of the three.',C);
+</script>

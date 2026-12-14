@@ -7,11 +7,11 @@
     </header>
 
     <div class="sheet">
-        <app-generic-table [header]="true" (actionEvent)="actionsDistributor($event)" [ellipsisItems]="items"
-            [buttons]="buttons" [store]="userStore" [icon]="'pi-spinner'" [page]="'utilisateur'"></app-generic-table>
+        <app-generic-table [header]="true" (actionEvent)="actionsDistributor($event)" [ellipsisItems]="items()"
+            [buttons]="buttons()" [store]="userStore" [icon]="'pi-spinner'" [page]="'utilisateur'"></app-generic-table>
     </div>
 </div>
 
-@if (userCreatePopUp) {
-<app-utilisateur-create (cancel)="this.userCreatePopUp = false"></app-utilisateur-create>
+@if (dialogOpen()) {
+<app-utilisateur-create [user]="editing()" (cancel)="closeDialog()" (saved)="onSaved()"></app-utilisateur-create>
 }

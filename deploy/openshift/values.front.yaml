@@ -1,0 +1,41 @@
+# Chart helm-shared-application (meme modele que Kokpit). A COMPLETER PAR EAI : hotes, realm, registry.
+helm-shared-application:
+  application_name: ipalg
+  trigramme: eai
+  env: ny
+  namespace:
+    name: ipalg
+  services:
+    frontend:
+      image:
+        repository: registry.deliver4it.com/openshift_ipalg/front-end
+        tag: 0.0.1
+      service_port: 8080
+      target_port: 8080
+      service_name_override: ipalg-front
+      podLabels:
+        component: frontend
+      environmentVariables:        # lues par docker/entry.sh -> /assets/env.js
+        API_URL: ""                # ex. https://ipalg-api.<domaine>
+        KEYCLOAK_URL: ""           # ex. https://keycloak.<domaine>/
+        KEYCLOAK_REALM: ""
+        KEYCLOAK_CLIENT_ID: ""
+        API_PREFIX: "/api"
+        SUPERSET_URL: ""
+      resources:
+        limits: { cpu: 500m, memory: 256Mi }
+        requests: { cpu: 50m, memory: 64Mi }
+      probes:
+        enabled: true
+        livenessProbe:  { httpGet: { path: /, port: 8080 }, initialDelaySeconds: 15, periodSeconds: 20 }
+        readinessProbe: { httpGet: { path: /, port: 8080 }, initialDelaySeconds: 5,  periodSeconds: 5 }
+      # Aucun volume necessaire : nginx et env.js ecrivent sous /tmp (emptyDir par defaut).
+      imagePullSecrets:
+      - name: deliver4it-secret
+route:
+  enabled: true
+  host: A_COMPLETER_PAR_EAI
+  path: /
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

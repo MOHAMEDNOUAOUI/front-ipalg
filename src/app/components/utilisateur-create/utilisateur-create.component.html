@@ -1,39 +1,55 @@
-<div class="black-screen">
-    <div class="modal-container">
-        <div class="modal-topper">
-            <i class="pi pi-user"></i>
-            <i class="pi pi-times button-modals" (click)="canceling()"></i>
+<app-modal [title]="editing ? 'Modifier l’utilisateur' : 'Créer un nouvel utilisateur'"
+    subtitle="Ses droits dépendent de son profil." icon="pi-user" (closed)="canceling()">
+    <form [formGroup]="form" (ngSubmit)="save()" id="user-form">
+        <div class="input-group">
+            <label for="uf-username">Nom d'utilisateur</label>
+            <input class="input-part" type="text" id="uf-username" formControlName="username" autocomplete="off">
+            @if (form.controls.username.touched && form.controls.username.invalid) {
+            <small class="field-error">Lettres, chiffres, . _ @ - uniquement</small>
+            }
         </div>
-        <div class="modal-header">
-            <h3>Créer un nouvel utilisateur</h3>
-            <p>Ajoutez un nouvel utilisateur au système. Vous pouvez lui attribuer un profil.</p>
+        <div class="input-group">
+            <label for="uf-firstName">Prénom</label>
+            <input class="input-part" type="text" id="uf-firstName" formControlName="firstName">
         </div>
-        <form class="modal-body" [formGroup]="phoneForm">
-            <div class="input-group">
-                <label for="Nom">Nom complet</label>
-                <input class="input-part" type="text" name="" id="">
-            </div>
-            <div class="input-group">
-                <label for="Email">Email Address</label>
-                <input type="email" class="input-part" type="text" name="" id="">
-            </div>
-            <div class="input-group">
-                <label for="Telephone">Telephone</label>
-                <input type="tel" class="input-part" type="text" name="" id="">
-            </div>
-            <div class="input-group">
-                <label for="Profil">Profil</label>
-                <!-- <select class="input-part" name="" id="">
-                    <option value="">Administrateur</option>
-                    <option value="">Moderateur</option>
-                    <option value="">RH</option>
-                </select> -->
-                <app-costume-select></app-costume-select>
-            </div>
-        </form>
-        <div class="modal-footer">
-            <!-- <app-p-button [label]="'Annuler'" [severity]="severity.Danger"></app-p-button> -->
-            <app-p-button [label]="'Enregistrer'" [icon]="'pi-save'" [severity]="severity.Primary"></app-p-button>
+        <div class="input-group">
+            <label for="uf-lastName">Nom</label>
+            <input class="input-part" type="text" id="uf-lastName" formControlName="lastName">
         </div>
-    </div>
-</div>
+        <div class="input-group">
+            <label for="uf-email">Email</label>
+            <input class="input-part" type="email" id="uf-email" formControlName="email">
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small class="field-error">Adresse email invalide</small>
+            }
+        </div>
+        <div class="input-group">
+            <label for="uf-phone">Téléphone</label>
+            <input class="input-part" type="tel" id="uf-phone" formControlName="phone">
+        </div>
+        <div class="input-group">
+            <label for="uf-profil">Profil</label>
+            <select class="input-part" id="uf-profil" formControlName="profilId">
+                <option value="">Aucun (aucun droit)</option>
+                @for (p of profilOptions(); track p.id) {
+                <option [value]="p.id">{{ p.libelle }}</option>
+                }
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="uf-status">Statut</label>
+            <select class="input-part" id="uf-status" formControlName="status">
+                @for (s of statuses; track s) {
+                <option [value]="s">{{ s }}</option>
+                }
+            </select>
+        </div>
+    </form>
+    <span footer class="footer-slot">
+        <button type="button" class="link-btn" (click)="canceling()">Annuler</button>
+        <span (click)="save()" role="button" tabindex="0" (keydown.enter)="save()">
+            <app-p-button [label]="saving() ? 'Enregistrement…' : 'Enregistrer'" [icon]="'pi-save'"
+                [severity]="severity.Primary"></app-p-button>
+        </span>
+    </span>
+</app-modal>

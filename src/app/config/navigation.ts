@@ -7,6 +7,8 @@ export interface NavLink {
   label: string;
   route: string;
   icon: string;
+  /** Permission requise pour voir ce lien (ex. USERS-READ). Absente : visible par tous. */
+  permission?: string;
   description?: string;
   /** Sub-pages, read by the environement page for its own tabs. */
   links?: NavLink[];
@@ -37,35 +39,35 @@ export const NAV_GROUPS: NavGroup[] = [
     header: 'Patrimoine',
     icon: 'tablerBuildingSkyscraper',
     links: [
-      { label: 'Base patrimoniale', route: 'inventaire', icon: 'tablerBuildingSkyscraper' },
+      { label: 'Base patrimoniale', route: 'inventaire', permission: 'PATRIMOINE-READ', icon: 'tablerBuildingSkyscraper' },
       {
         label: 'Propositions',
-        route: 'patrimoine/propositions',
+        route: 'patrimoine/propositions', permission: 'PATRIMOINE-READ',
         icon: 'tablerClipboardList',
         description:
           'Propositions de biens à acquérir ou à louer, évaluées et validées par la commission.',
       },
       {
         label: 'Acquisitions',
-        route: 'patrimoine/acquisitions',
+        route: 'patrimoine/acquisitions', permission: 'PATRIMOINE-READ',
         icon: 'tablerFileCertificate',
         description: 'Contrats, propriétaires, enregistrement et paiement de chaque acquisition.',
       },
       {
         label: 'Réquisitions',
-        route: 'patrimoine/requisitions',
+        route: 'patrimoine/requisitions', permission: 'PATRIMOINE-READ',
         icon: 'tablerMapPin',
         description: 'Demande, publication, affichage et création du titre foncier.',
       },
       {
         label: 'Litiges',
-        route: 'patrimoine/litiges',
+        route: 'patrimoine/litiges', permission: 'PATRIMOINE-READ',
         icon: 'tablerGavel',
         description: 'Litiges liés à un bien ou à une procédure, avec avocat et tribunal.',
       },
       {
         label: 'Cessions',
-        route: 'patrimoine/cessions',
+        route: 'patrimoine/cessions', permission: 'PATRIMOINE-READ',
         icon: 'tablerArrowsExchange',
         description: 'Sorties de biens : valeur de sortie, notaire, taxes et PV de cession.',
       },
@@ -135,7 +137,7 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       {
         label: 'Base documentaire',
-        route: 'ged',
+        route: 'ged', permission: 'GED-READ',
         icon: 'tablerFileStack',
         description: 'Actes, plans, contrats et autorisations rattachés aux biens, avec versions.',
       },
@@ -148,10 +150,10 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       {
         label: 'Environnement',
-        route: 'environement',
+        route: 'environement', permission: 'ENVIRONMENT-READ',
         icon: 'tablerListDetails',
         links: [
-          { label: 'Accès Management', route: 'environement/profils', icon: 'tablerShieldLock' },
+          { label: 'Accès Management', permission: 'USERS-READ', route: 'environement/profils', icon: 'tablerShieldLock' },
           { label: 'Listes de valeurs', route: 'environement/listes-valeurs', icon: 'tablerListDetails' },
           { label: 'Categories Management', route: 'environement/categories', icon: 'tablerListDetails' },
           { label: 'Documents Management', route: 'environement/documents', icon: 'tablerFileStack' },
@@ -159,7 +161,7 @@ export const NAV_GROUPS: NavGroup[] = [
           { label: 'Variables Globales', route: 'environement/variables-globales', icon: 'tablerListDetails' },
         ],
       },
-      { label: 'Utilisateurs', route: 'utilisateurs', icon: 'tablerUsers' },
+      { label: 'Utilisateurs', route: 'utilisateurs', permission: 'USERS-READ', icon: 'tablerUsers' },
       {
         label: 'Fournisseurs',
         route: 'administration/fournisseurs',
@@ -174,7 +176,7 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       {
         label: 'Journal d’audit',
-        route: 'administration/audit',
+        route: 'administration/audit', permission: 'AUDIT-READ',
         icon: 'tablerHistory',
         description: 'Toutes les actions : utilisateur, poste, ancienne et nouvelle valeur, date.',
       },

@@ -1,10 +1,20 @@
 import { Dynamicutils } from './../utils/dynamicutils';
 import { Injectable } from '@angular/core';
 import { environment } from '../environments/environment';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { BackEndResponse, PageableResponse } from '../interfaces/PageableResponse';
+import { HttpClient } from '@angular/common/http';
+import { ApiResponse, BackEndResponse } from '../interfaces/PageableResponse';
 import { API_PATHS } from '../environments/apis';
 import { Utilisateur } from '../Models/Utilisateur/Utilisateurs';
+
+export interface UtilisateurForm {
+  username?: string;
+  email?: string;
+  phone?: string;
+  firstName?: string;
+  lastName?: string;
+  status?: string;
+  profilId?: string | null;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -16,6 +26,14 @@ export class UtilisateursService {
   fetchAllUtilisateurs(filter: any) {
     const params = this.Dynamicutils.DynamicParams(filter);
     return this.http.get<BackEndResponse<Utilisateur>>(`${this.uri}`, { params });
+  }
+
+  create(form: UtilisateurForm) {
+    return this.http.post<ApiResponse<Utilisateur>>(`${this.uri}`, form);
+  }
+
+  update(id: string, form: UtilisateurForm) {
+    return this.http.put<ApiResponse<Utilisateur>>(`${this.uri}/${id}`, form);
   }
 
   exportUtilisateurs(filter: any) {

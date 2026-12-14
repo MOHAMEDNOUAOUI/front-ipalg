@@ -1,13 +1,177 @@
-<div class="container">
+<div class="cat-page">
+  <p class="intro">
+    Les niveaux se réordonnent librement. Les liens de compatibilité relient des <strong>valeurs</strong>
+    (« Exploitation » ↔ « Agence »), pas des niveaux voisins : insérer ou déplacer un niveau ne casse aucun lien.
+    Entre deux niveaux sans aucun lien, aucune valeur n'est filtrée.
+  </p>
 
+  <div class="grid">
+    <!-- Niveaux -->
+    <section class="card">
+      <h2>Niveaux</h2>
+      <ol class="niveaux">
+        @for (n of niveaux(); track n.id; let i = $index) {
+        <li [class.active]="n.id === selectedId()" [class.off]="!n.actif">
+          <button type="button" class="pick" (click)="select(n.id)">
+            <span class="rank">{{ i + 1 }}</span>
+            <span class="name">{{ n.libelle }} <small>{{ n.code }}</small></span>
+            <span class="count" [title]="n.valeursCount + ' valeur(s)'">{{ n.valeursCount }}</span>
+          </button>
+          @if (canUpdate()) {
+          <span class="tools">
+            <button type="button" title="Monter" [disabled]="i === 0" (click)="move(i, -1)"><i class="pi pi-arrow-up"></i></button>
+            <button type="button" title="Descendre" [disabled]="i === niveaux().length - 1" (click)="move(i, 1)"><i class="pi pi-arrow-down"></i></button>
+            <button type="button" [title]="n.actif ? 'Désactiver' : 'Activer'" (click)="toggleNiveau(n)">
+              <i class="pi" [class.pi-eye]="n.actif" [class.pi-eye-slash]="!n.actif"></i>
+            </button>
+            @if (canDelete() && n.valeursCount === 0) {
+            <button type="button" title="Supprimer" (click)="deleteNiveau(n)"><i class="pi pi-trash"></i></button>
+            }
+          </span>
+          }
+        </li>
+        }
+      </ol>
 
-    <main>
-        <!-- <app-steps-header [Steps]="steps"></app-steps-header> -->
-        <!-- <app-table-categories [store]="CategorieStore" [exporter]="true" [importer]="true" [modifier]="true" [delete]="true"
-            [ellipsis]="true" [icon]="'pi-spinner'" [page]="'utilisateur'" [columns]="columns"></app-table-categories> -->
-        <!-- <app-reusable-table [delete]="true" [ellipsis]="true" [modifier]="true" [icon]="'pi-spinner'" [page]="'categorie'"
-            [size]="10" [totalElements]="20" [totalPages]="2" [currentPage]="0"
-            [data]="data" [columns]="columns"></app-reusable-table> -->
+      @if (canCreate()) {
+      <form class="add" (ngSubmit)="addNiveau()">
+        <h3>Ajouter un niveau</h3>
+        <input class="input-part" name="ncode" placeholder="Code (ex. SOUS_FAMILLE)" [(ngModel)]="newNiveau.code" required>
+        <input class="input-part" name="nlib" placeholder="Libellé" [(ngModel)]="newNiveau.libelle" required>
+        <select class="input-part" name="nafter" [(ngModel)]="newNiveau.after">
+          <option value="end">À la fin</option>
+          @for (n of niveaux(); track n.id) {
+          <option [value]="n.id">Après « {{ n.libelle }} »</option>
+          }
+        </select>
+        <label class="check"><input type="checkbox" name="nobl" [(ngModel)]="newNiveau.obligatoire"> Obligatoire</label>
+        <button type="submit" class="btn primary">Ajouter</button>
+      </form>
+      }
+    </section>
 
-    </main>
+    <!-- Valeurs -->
+    <section class="card">
+      @if (selected(); as n) {
+      <h2>Valeurs — {{ n.libelle }}</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Libellé</th><th></th></tr></thead>
+        <tbody>
+          @for (v of valeurs(); track v.id) {
+          <tr [class.off]="!v.actif">
+            <td>{{ v.code }}</td>
+            <td>
+              @if (editingValeurId() === v.id) {
+              <input class="input-part" name="edit" [(ngModel)]="editingLibelle" (keydown.enter)="saveEdit(v)">
+              } @else {
+              {{ v.libelle }}
+              }
+            </td>
+            <td class="tools">
+              @if (canUpdate()) {
+              @if (editingValeurId() === v.id) {
+              <button type="button" title="Enregistrer" (click)="saveEdit(v)"><i class="pi pi-check"></i></button>
+              <button type="button" title="Annuler" (click)="editingValeurId.set(null)"><i class="pi pi-times"></i></button>
+              } @else {
+              <button type="button" title="Renommer" (click)="startEdit(v)"><i class="pi pi-pencil"></i></button>
+              <button type="button" [title]="v.actif ? 'Désactiver' : 'Activer'" (click)="toggleValeur(v)">
+                <i class="pi" [class.pi-eye]="v.actif" [class.pi-eye-slash]="!v.actif"></i>
+              </button>
+              }
+              }
+            </td>
+          </tr>
+          } @empty {
+          <tr><td colspan="3" class="empty">Aucune valeur pour ce niveau.</td></tr>
+          }
+        </tbody>
+      </table>
+
+      @if (canCreate()) {
+      <form class="add inline" (ngSubmit)="addValeur()">
+        <input class="input-part" name="vcode" placeholder="Code" [(ngModel)]="newValeur.code" required>
+        <input class="input-part" name="vlib" placeholder="Libellé" [(ngModel)]="newValeur.libelle" required>
+        <button type="submit" class="btn primary">Ajouter la valeur</button>
+      </form>
+      }
+      } @else {
+      <p class="empty">Aucun niveau.</p>
+      }
+    </section>
+  </div>
+
+  <!-- Compatibilités -->
+  @if (selected(); as n) {
+  <section class="card compat">
+    <h2>Compatibilités</h2>
+
+    <h3>Liens existants</h3>
+    @for (b of overview(); track b.niveau.id) {
+    <div class="bloc">
+      <h4>« {{ n.libelle }} » → « {{ b.niveau.libelle }} »</h4>
+      @if (!b.contraint) {
+      <p class="hint">Aucun lien entre ces deux niveaux : toutes les valeurs sont acceptées (pas de filtre).</p>
+      } @else {
+      <table class="links">
+        <tbody>
+          @for (r of b.rows; track r.valeur.id) {
+          <tr [class.off]="!r.valeur.actif">
+            <th>{{ r.valeur.libelle }}</th>
+            <td>
+              <div class="chips">
+              @for (l of r.liens; track l.id) {
+              <span class="chip" [class.off]="!l.actif">{{ l.libelle }}</span>
+              } @empty {
+              <span class="warn">Aucune valeur compatible : cette valeur ne pourra être combinée avec rien.</span>
+              }
+              </div>
+            </td>
+            <td class="tools">
+              @if (canUpdate()) {
+              <button type="button" title="Modifier ces liens" (click)="editLink(r.valeur.id, b.niveau.id)"><i class="pi pi-pencil"></i></button>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      }
+    </div>
+    } @empty {
+    <p class="hint">Chargement des liens…</p>
+    }
+
+    <h3 id="compat-editor">Créer ou modifier des liens</h3>
+    <p class="hint">Choisissez une valeur de « {{ n.libelle }} », un autre niveau, puis cochez les valeurs de cet autre niveau qui lui sont reliées.</p>
+    <div class="row">
+      <select class="input-part" [ngModel]="compatValeurId()" (ngModelChange)="chooseCompatValeur($event)" name="cv">
+        <option value="">Valeur de « {{ n.libelle }} »…</option>
+        @for (v of valeurs(); track v.id) {
+        <option [value]="v.id">{{ v.libelle }}</option>
+        }
+      </select>
+      <select class="input-part" [ngModel]="compatNiveauId()" (ngModelChange)="chooseCompatNiveau($event)" name="cn">
+        <option value="">Autre niveau…</option>
+        @for (o of otherNiveaux(); track o.id) {
+        <option [value]="o.id">{{ o.libelle }}</option>
+        }
+      </select>
+    </div>
+    @if (compatValeurId() && compatNiveauId()) {
+    <div class="targets">
+      @for (t of compatTargets(); track t.id) {
+      <label class="check" [class.off]="!t.actif">
+        <input type="checkbox" [checked]="compatChecked().has(t.id)" [disabled]="!canUpdate()" (change)="toggleCompat(t.id)">
+        {{ t.libelle }}
+      </label>
+      } @empty {
+      <span class="empty">Ce niveau n'a aucune valeur.</span>
+      }
+    </div>
+    @if (canUpdate()) {
+    <button type="button" class="btn primary" (click)="saveCompat()">Enregistrer les compatibilités</button>
+    }
+    }
+  </section>
+  }
 </div>

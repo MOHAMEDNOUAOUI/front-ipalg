@@ -1,0 +1,136 @@
+<app-modal [title]="title()" [subtitle]="current() ? current()!.code + ' · ' + statutLabels[current()!.statut] : 'Il sera créé en brouillon.'"
+    icon="pi-building" width="min(46rem, 94vw)" (closed)="cancel.emit()">
+
+    @if (current()?.statut === 'REJETE' && current()?.motifRejet) {
+    <p class="banner rejected"><strong>Rejeté :</strong> {{ current()!.motifRejet }}</p>
+    }
+    @if (current() && !editable() && current()!.statut === 'EN_VALIDATION') {
+    <p class="banner">Fiche en cours de validation : elle ne peut plus être modifiée.</p>
+    }
+    @if (current()?.statut === 'VALIDE' && editable()) {
+    <p class="banner">Modifier une fiche validée la renverra en validation.</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" id="bien-form">
+        <div class="grid">
+            <div class="input-group wide">
+                <label for="bf-designation">Désignation *</label>
+                <input class="input-part" id="bf-designation" formControlName="designation" autocomplete="off">
+                @if (form.controls.designation.touched && form.controls.designation.invalid) {
+                <small class="field-error">Obligatoire (200 caractères max)</small>
+                }
+            </div>
+
+            @for (n of niveaux(); track n.id) {
+            <div class="input-group">
+                <label [for]="'bf-niv-' + n.id">{{ n.libelle }}@if (n.obligatoire) { <span title="Obligatoire pour soumettre"> *</span> }</label>
+                <select class="input-part" [id]="'bf-niv-' + n.id" [disabled]="!editable()"
+                    (change)="choose(n.id, $any($event.target).value)">
+                    <option value="" [selected]="!chosen(n.id)">—</option>
+                    @for (v of options()[n.id] ?? []; track v.id) {
+                    <option [value]="v.id" [selected]="chosen(n.id) === v.id">{{ v.libelle }}</option>
+                    }
+                </select>
+            </div>
+            }
+
+            <div class="input-group">
+                <label for="bf-parent">Bien parent</label>
+                <select class="input-part" id="bf-parent" formControlName="parentId">
+                    <option value="">Aucun (bien racine)</option>
+                    @for (p of parents(); track p.id) {
+                    <option [value]="p.id">{{ p.code }} — {{ p.designation }}</option>
+                    }
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="bf-etat">État</label>
+                <select class="input-part" id="bf-etat" formControlName="etat">
+                    <option value="">Non renseigné</option>
+                    @for (e of etats; track e[0]) {
+                    <option [value]="e[0]">{{ e[1] }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="bf-entite">Entité gestionnaire</label>
+                <input class="input-part" id="bf-entite" formControlName="entiteGestionnaire">
+            </div>
+            <div class="input-group">
+                <label for="bf-proprietaire">Propriétaire</label>
+                <input class="input-part" id="bf-proprietaire" formControlName="proprietaire">
+            </div>
+            <div class="input-group wide">
+                <label for="bf-consistance">Consistance</label>
+                <input class="input-part" id="bf-consistance" formControlName="consistance">
+            </div>
+            <div class="input-group wide">
+                <label for="bf-adresse">Adresse</label>
+                <input class="input-part" id="bf-adresse" formControlName="adresse">
+            </div>
+            <div class="input-group">
+                <label for="bf-ville">Ville</label>
+                <input class="input-part" id="bf-ville" formControlName="ville">
+            </div>
+            <div class="input-group">
+                <label for="bf-region">Région</label>
+                <input class="input-part" id="bf-region" formControlName="region">
+            </div>
+            <div class="input-group">
+                <label for="bf-pays">Pays</label>
+                <input class="input-part" id="bf-pays" formControlName="pays">
+            </div>
+            <div class="input-group">
+                <label for="bf-superficie">Superficie (m²)</label>
+                <input class="input-part" id="bf-superficie" type="number" min="0" step="any" formControlName="superficie">
+            </div>
+            <div class="input-group">
+                <label for="bf-lat">Latitude</label>
+                <input class="input-part" id="bf-lat" type="number" step="any" formControlName="latitude">
+                @if (form.controls.latitude.invalid) { <small class="field-error">Entre -90 et 90</small> }
+            </div>
+            <div class="input-group">
+                <label for="bf-lng">Longitude</label>
+                <input class="input-part" id="bf-lng" type="number" step="any" formControlName="longitude">
+                @if (form.controls.longitude.invalid) { <small class="field-error">Entre -180 et 180</small> }
+            </div>
+            <div class="input-group">
+                <label for="bf-valeur">Valeur comptable</label>
+                <input class="input-part" id="bf-valeur" type="number" min="0" step="any" formControlName="valeurComptable">
+            </div>
+        </div>
+    </form>
+
+    @if (rejecting()) {
+    <div class="input-group reject-box">
+        <label for="bf-motif">Motif du rejet *</label>
+        <textarea class="input-part" id="bf-motif" rows="2" maxlength="500" [value]="motif()"
+            (input)="motif.set($any($event.target).value)"></textarea>
+    </div>
+    }
+
+    <span footer class="footer-slot">
+        <button type="button" class="link-btn" (click)="cancel.emit()">{{ editable() || canDecide() || canSubmit() || canArchive() ? 'Annuler' : 'Fermer' }}</button>
+
+        @if (canArchive()) {
+        <button type="button" class="act" [disabled]="busy()" (click)="archive()">Archiver</button>
+        }
+        @if (canDecide()) {
+        @if (rejecting()) {
+        <button type="button" class="act danger" [disabled]="busy()" (click)="reject()">Confirmer le rejet</button>
+        } @else {
+        <button type="button" class="act danger" [disabled]="busy()" (click)="rejecting.set(true)">Rejeter</button>
+        }
+        <button type="button" class="act primary" [disabled]="busy()" (click)="validate()">Valider</button>
+        }
+        @if (canSubmit()) {
+        <button type="button" class="act" [disabled]="busy()" (click)="submit()">Soumettre à validation</button>
+        }
+        @if (editable()) {
+        <button type="submit" form="bien-form" class="act primary" [disabled]="busy()">
+            {{ busy() ? 'En cours…' : 'Enregistrer' }}
+        </button>
+        }
+    </span>
+</app-modal>

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout.component';
 import { SHELL_MODULE_KEYS } from './modules/registry';
+import { permissionGuard } from './auth/permission.guard';
 
 const modulePage = () => import('./modules/module-page').then((m) => m.ModulePage);
 
@@ -24,6 +25,8 @@ export const routes: Routes = [
       },
       {
         path: 'environement',
+        canActivate: [permissionGuard],
+        data: { permission: 'ENVIRONMENT-READ' },
         loadComponent: () =>
           import('./features/environement/environement.component').then(
             (environement) => environement.EnvironementComponent
@@ -65,6 +68,8 @@ export const routes: Routes = [
           },
           {
             path: 'profils',
+            canActivate: [permissionGuard],
+            data: { permission: 'USERS-READ' },
             loadComponent: () =>
               import('./features/environement/components/profils/profils.component').then(
                 (profils) => profils.ProfilsComponent
@@ -72,9 +77,19 @@ export const routes: Routes = [
           },
         ],
       },
+      // Base patrimoniale (donnees reelles du module patrimoine)
+      {
+        path: 'inventaire',
+        canActivate: [permissionGuard],
+        data: { permission: 'PATRIMOINE-READ' },
+        loadComponent: () =>
+          import('./features/patrimoine/inventaire.component').then((m) => m.InventaireComponent),
+      },
       //utilisateurs
       {
         path: 'utilisateurs',
+        canActivate: [permissionGuard],
+        data: { permission: 'USERS-READ' },
         loadComponent: () =>
           import('./features/utilisateurs/utilisateurs.component').then(
             (u) => u.UtilisateursComponent
@@ -119,7 +134,7 @@ export const routes: Routes = [
         loadComponent: () => import('./features/centre-aide/centre-aide').then((n) => n.CentreAide),
       },
       // List modules (links in config/navigation.ts, definitions in modules/data).
-      ...SHELL_MODULE_KEYS.map((key) => ({
+      ...SHELL_MODULE_KEYS.filter((key) => key !== 'inventaire').map((key) => ({
         path: key,
         loadComponent: modulePage,
         data: { module: key },

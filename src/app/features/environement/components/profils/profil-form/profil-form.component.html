@@ -1,0 +1,52 @@
+<app-modal [title]="editing ? 'Modifier le profil' : 'Nouveau profil'"
+    subtitle="Un profil regroupe des permissions. Il se donne ensuite aux utilisateurs." icon="pi-shield" width="min(40rem, 94vw)"
+    (closed)="cancel.emit()">
+    <form [formGroup]="form" id="profil-form" (ngSubmit)="save()">
+        <div class="input-group">
+            <label for="pf-code">Code</label>
+            <input class="input-part" id="pf-code" type="text" formControlName="code" autocomplete="off">
+            @if (form.controls.code.touched && form.controls.code.invalid) {
+            <small class="field-error">Lettres, chiffres, - et _ (50 max)</small>
+            }
+        </div>
+        <div class="input-group">
+            <label for="pf-libelle">Libellé</label>
+            <input class="input-part" id="pf-libelle" type="text" formControlName="libelle">
+        </div>
+        <div class="input-group">
+            <label for="pf-description">Description</label>
+            <input class="input-part" id="pf-description" type="text" formControlName="description">
+        </div>
+        @if (editing) {
+        <label class="check"><input type="checkbox" formControlName="actif"> Profil actif
+            <small>(un profil désactivé ne donne plus aucun droit)</small></label>
+        }
+    </form>
+
+    <fieldset class="perms">
+        <legend>Permissions ({{ selected().size }})</legend>
+        @for (m of modules(); track m.module) {
+        <div class="module">
+            <label class="check module-head">
+                <input type="checkbox" [checked]="moduleAllChecked(m.permissions)" (change)="toggleModule(m.permissions)">
+                <strong>{{ m.module }}</strong>
+            </label>
+            <div class="actions">
+                @for (p of m.permissions; track p.code) {
+                <label class="check" [title]="p.libelle">
+                    <input type="checkbox" [checked]="isChecked(p.code)" (change)="toggle(p.code)">
+                    {{ p.action }}
+                </label>
+                }
+            </div>
+        </div>
+        }
+    </fieldset>
+
+    <span footer class="footer-slot">
+        <button type="button" class="btn" (click)="cancel.emit()">Annuler</button>
+        <button type="submit" form="profil-form" class="btn primary" [disabled]="saving()">
+            {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+    </span>
+</app-modal>

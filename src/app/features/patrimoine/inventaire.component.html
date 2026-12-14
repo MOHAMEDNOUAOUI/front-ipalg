@@ -1,0 +1,24 @@
+<div class="page">
+    <header class="head">
+        <div>
+            <h1>Base patrimoniale</h1>
+            <p>Biens, catégories et validation des fiches</p>
+        </div>
+    </header>
+
+    <nav class="tabs" aria-label="Filtrer par statut">
+        @for (s of statuts; track s.value) {
+        <button type="button" class="tab" [class.on]="store.filter().statut === s.value"
+            (click)="filterStatut(s.value)">{{ s.label }}</button>
+        }
+    </nav>
+
+    <div class="sheet">
+        <app-generic-table [header]="true" (actionEvent)="actionsDistributor($event)" [ellipsisItems]="items()"
+            [buttons]="buttons()" [store]="store" [icon]="'pi-spinner'" [page]="'bien'"></app-generic-table>
+    </div>
+</div>
+
+@if (dialogOpen()) {
+<app-bien-form [bien]="editing()" (cancel)="closeDialog()" (saved)="onSaved()"></app-bien-form>
+}

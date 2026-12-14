@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 0 0 96px;
+}
+
+.head {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  p {
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tab {
+  border: 0;
+  background: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--surface-sunken);
+  }
+
+  &.on {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
+.sheet {
+  background: var(--surface);
+}

@@ -93,7 +93,7 @@ pipeline {
                     sh 'docker rm front-end-ipalg || true'
                     
                     // Deploy the new container
-                    sh "docker run -d -p 4200:80 --name front-end-ipalg ${HARBOR_IMAGE_URL}/${HARBOR_PROJECT}/${HARBOR_REPO}:latest"
+                    sh "docker run -d -p 4200:8080 --env-file /opt/ipalg/env.list --restart unless-stopped --name front-end-ipalg ${HARBOR_IMAGE_URL}/${HARBOR_PROJECT}/${HARBOR_REPO}:latest"
                 }
             }
         }

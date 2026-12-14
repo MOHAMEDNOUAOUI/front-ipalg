@@ -79,6 +79,7 @@ export class GenericTableComponent<T, F extends BaseFilter, TStore extends BaseS
 
   resetConfirmDialog() {
     this.deletePopUp = false;
+    this.pendingDeleteRow = undefined;
     this.confirmDialogConfig = {
       title: '',
       message: '',
@@ -110,7 +111,7 @@ export class GenericTableComponent<T, F extends BaseFilter, TStore extends BaseS
   }
   getValue(column: any, row: any) {
     if (column.item) {
-      return row[column.value][column.item];
+      return row[column.value]?.[column.item];
     } else {
       return row[column.value];
     }
@@ -165,9 +166,15 @@ export class GenericTableComponent<T, F extends BaseFilter, TStore extends BaseS
     this.popupRight = window.innerWidth - rect.right;
   }
 
+  /** Ligne visee par une suppression en attente de confirmation (le clic suivant efface la selection du store). */
+  private pendingDeleteRow?: T;
+
   handleAction(action: string, row?: T) {
     if (row) {
       this.store.setSelectedData(row);
+    }
+    if (action == ActionFunctionType.DELETE) {
+      this.pendingDeleteRow = row ?? this.store.selectedData() ?? undefined;
     }
 
     if (action == ActionFunctionType.DELETE) {
@@ -186,6 +193,9 @@ export class GenericTableComponent<T, F extends BaseFilter, TStore extends BaseS
 
   onConfirmDialogResult(confirmation: boolean) {
     if (confirmation) {
+      if (this.pendingDeleteRow) {
+        this.store.setSelectedData(this.pendingDeleteRow);
+      }
       this.actionEvent.emit(ActionFunctionType.DELETE);
     }
     this.resetConfirmDialog();

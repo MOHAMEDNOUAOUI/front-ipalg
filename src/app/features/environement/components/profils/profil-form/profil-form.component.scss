@@ -1,0 +1,22 @@
+form { display: flex; flex-direction: column; gap: 0.7rem; }
+.field-error { color: #b42318; font-size: 0.8rem; }
+.check { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; small { opacity: 0.7; } }
+.perms {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.module { display: flex; flex-direction: column; gap: 0.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; padding-left: 1.4rem; }
+.btn {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: white;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  &.primary { background: #111; color: white; border-color: #111; }
+  &:disabled { opacity: 0.6; cursor: default; }
+}

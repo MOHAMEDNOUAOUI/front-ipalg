@@ -42,6 +42,7 @@
     "apexcharts": "^5.3.5",
     "chart.js": "^4.5.1",
     "file-saver": "^2.0.5",
+    "keycloak-js": "^26.2.5",
     "ng-apexcharts": "^2.0.3",
     "primeicons": "^7.0.0",
     "primeng": "^21.1.9",
